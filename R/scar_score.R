@@ -43,11 +43,48 @@ scar_score<-function(seg,reference = "grch38", chr.in.names=TRUE, m,seqz=FALSE, 
     cat('Preprocessing finished \n')
   } else {
     seg<-read.table(seg,header=T, check.names = F, stringsAsFactors = F, sep="\t")
-    seg[,9]<-seg[,8]
-    seg[,8]<-seg[,7]
-    seg[,7]<-seg[,6]
-    seg[,10]<-rep(1,dim(seg)[1])
+    # Process headers following example input from readme, where required_cols are expected in that order
+    # Additionally, include Nprobes and contamination headers that are generated if seqz==TRUE
+    required_cols <- c(
+    "SampleID",
+    "Chromosome",
+    "Start_position",
+    "End_position",
+    "total_cn",
+    "A_cn",
+    "B_cn",
+    "ploidy"
+    )
+    missing_cols <- setdiff(required_cols, colnames(seg))
 
+    if (length(missing_cols) > 0) {
+      stop(paste("Missing required columns:",
+                 paste(missing_cols, collapse = ", ")))
+    }
+    
+    # Add Nprobes only if missing
+    if (!"Nprobes" %in% colnames(seg)) {
+      seg$Nprobes <- 1
+    }
+  
+    # Add contamination only if missing
+    if (!"contamination" %in% colnames(seg)) {
+      seg$contamination <- 1
+    }
+    
+    # Reorder columns to match seqz structure
+    seg <- seg[, c(
+      "SampleID",
+      "Chromosome",
+      "Start_position",
+      "End_position",
+      "Nprobes",
+      "total_cn",
+      "A_cn",
+      "B_cn",
+      "ploidy",
+      "contamination"
+    )]
   }
   #prep
   cat('Determining HRD-LOH, LST, TAI \n')
