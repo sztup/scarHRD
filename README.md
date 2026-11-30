@@ -62,12 +62,7 @@ install_github('sztup/scarHRD',build_vignettes = TRUE)
 Running on GRCh38
 ------------
 
-A modification of the `copynumber` R package needs to be used which can be installed via devtools from github:
-
-``` r
-library(devtools)
-install_github('aroneklund/copynumber')
-```
+The modified `copynumber` R package installed above (aroneklund/copynumber) is needed for `reference = "grch38"` with seqz input, the Bioconductor version of `copynumber` does not support hg38.
 
 <br>
 
@@ -84,11 +79,11 @@ Workflow overview
 
 A typical workflow of determining the genomic scar scores for a tumor sample has the following steps:
 
-1. Call allele specific copy number profile on paired normal-tumor BAM files. This step has to be executed before running scarHRD. We recommend using **Sequenza** (Favero et al. 2015) <http://www.cbs.dtu.dk/biotools/sequenza/> for copy number segmentation, Other tools (e.g. ASCAT (Van Loo et al. 2010)) may also be used in this step.  
+1. Call allele specific copy number profile on paired normal-tumor BAM files. This step has to be executed before running scarHRD. We recommend using **Sequenza** (Favero et al. 2015) <https://sequenza-utils.readthedocs.io> for copy number segmentation, Other tools (e.g. ASCAT (Van Loo et al. 2010)) may also be used in this step.  
  This step is time-consuming and compute-intensive.  
  Example for using Sequenza:  
 > sequenza-utils bam2seqz -gc /reference/GRCh38.gc50Base.txt.gz --fasta /reference/GRCh38.d1.vd1.fa -n /data/normal.bam --tumor /data/tumor.bam -C chr1 chr2 chr3 chr4 chr5 chr6 chr7 chr8 chr9 chr10 chr11 chr12 chr13 chr14 chr15 chr16 chr17 chr18 chr19 chr20 chr21 chr22 chr23 chr24 chrX | sequenza-utils seqz\_binning -w 50 -s - | gzip &gt; /results/tumor\_small.seqz.gz
-Further details can be found in the Vignette of Sequenza: <https://cran.r-project.org/web/packages/sequenza/vignettes/sequenza.pdf>  
+Further details can be found in the documentation of Sequenza: <https://sequenza-utils.readthedocs.io>  
 2. Determine the scar scores with scarHRD R package.  
 This step only takes a few minutes.  
 
@@ -117,7 +112,7 @@ head(a)
     ## 5  0             hom         59         37         A   G0.054         G0.5
     ## 6  0             hom         62         51         N        .            0
 
-or a simplified file, including the total, and allele-specific copy-number:
+or a simplified file, including the total, and allele-specific copy-number, and the ploidy of the sample (one sample per file):
 
 ``` r
 a<-read.table("/examples/test2.txt", header=T)
@@ -149,16 +144,23 @@ scar_score("F:/Documents/scarHRD/examples/test1.small.seqz.gz",reference = "grch
 
     ## Preprocessing started...
 
-    ## Processing chr1: 18 variant calls; 6290 heterozygous positions; 549112 homozygous positions.
-    ## Processing chr2: 22 variant calls; 4934 heterozygous positions; 394216 homozygous positions.
+    ## Collecting GC information .. done
+    ## Processing chr1:
+    ##    18 variant calls.
+    ##    12 copy-number segments.
+    ##    6290 heterozygous positions.
+    ##    549112 homozygous positions.
+    ## Processing chr2:
+    ##    22 variant calls.
+    ##    5 copy-number segments.
+    ##    4934 heterozygous positions.
+    ##    394216 homozygous positions.
 
-    ##                                                                     
-      |=================================================================| 100%
     ## Preprocessing finished 
     ## Determining HRD-LOH, LST, TAI
 
     ##      HRD Telomeric AI LST HRD-sum
-    ## [1,]   1            2   0       3
+    ## [1,]   2            2   3       7
 
 ``` r
 scar_score("F:/Documents/scarHRD/examples/test2.txt",reference = "grch38", seqz=FALSE)
@@ -174,9 +176,13 @@ Parameters
 
 `seg` -- input file name  
 `reference` -- the reference genome used, `grch38` or `grch37` or `mouse` (default: `grch38`)  
-`seqz` -- `TRUE` if the input file is a smallo.seqz.gz file, otherwise `FALSE` (default: `TRUE`)  
-`ploidy` -- optional, previously estimated ploidy of the sample `outputdir` -- optional, the path to the output directory  
-`chr.in.names` -- optional, default: TRUE, set to FALSE if input file does not contain 'chr' in chromosome names.
+`seqz` -- `TRUE` if the input file is a small.seqz.gz file, otherwise `FALSE` (default: `FALSE`)  
+`ploidy` -- optional, previously estimated ploidy of the sample  
+`outputdir` -- optional, the path to the output directory (default: working directory)  
+`chr.in.names` -- optional, default: TRUE, set to FALSE if input file does not contain 'chr' in chromosome names.  
+`sizelimitLOH` -- optional, minimum size of the LOH regions counted in HRD-LOH (default: 15e6)
+
+The scores are written to `<outputdir>/<sample>_HRDresults.txt`. For seqz input the estimated cellularity, ploidy and average depth ratio are written to `<outputdir>/<sample>_info_seg.txt`.
 
 <br> <br>
 
