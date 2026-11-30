@@ -4,12 +4,17 @@
 \alias{preprocess.seqz}
 \title{Preprocessing seqz files}
 \usage{
-preprocess.seqz(seg, ploidy0 = NULL, outputdir = NULL, assembly = "hg19")
+preprocess.seqz(seg, ploidy0 = NULL, chr.in.names = TRUE,
+  outputdir = NULL, assembly = "hg19")
 }
 \arguments{
 \item{seg}{A segmentation file}
 
 \item{ploidy0}{ploidy, optional}
+
+\item{chr.in.names}{set to FALSE if chromosome names do not contain 'chr'}
+
+\item{outputdir}{output directory of the _info_seg.txt file}
 
 \item{assembly}{genome assembly used by sequenza segmentation, "hg19" or "hg38"}
 }

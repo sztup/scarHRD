@@ -2,7 +2,8 @@
 #'
 #' @param seg segmentation data
 #' @param nA column number of copy number of A allele
-#' @param sizelimit lower limit of the size of LOHs
+#' @param return.loc if TRUE, the LOH segments are returned instead of their number
+#' @param sizelimit1 lower limit of the size of LOHs
 #' @return number of LOH
 calc.hrd<-function(seg, nA=7, return.loc=FALSE,sizelimit1){
   nB <- nA+1

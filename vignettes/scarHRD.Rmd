@@ -64,7 +64,14 @@ The first genomic scar based homologous recombination deficiency measures were p
 ## Minimum requirements  
   + Software: R  
   + Operating system: Linux, OS X, Windows  
-  + R version: 3.4.0  
+  + R version: 3.5.0  
+  + Sequenza R package (3.0.0) must be installed from GitHub (https://github.com/buschlab/sequenza), after the `copynumber` package:  
+
+```{r part0, echo=TRUE, eval=FALSE}
+library(devtools)
+install_github('aroneklund/copynumber')
+install_github('buschlab/sequenza')
+```
 
 ## Installation  
 `scarHRD` can be installed via devtools from github:  
@@ -83,7 +90,7 @@ Please cite the following paper: Sztupinszki et al, Migrating the SNP array-base
 # Workflow overview  
 A typical workflow of determining the genomic scar scores for a tumor sample has the following steps:  
 
-1. Call allele specific copy number profile on paired normal-tumor BAM files. This step has to be executed before running scarHRD. We recommend using **Sequenza** [@pmid25319062] http://www.cbs.dtu.dk/biotools/sequenza/ for copy number segmentation, Other tools (e.g. ASCAT [@pmid20837533]) may also be used in this step.  
+1. Call allele specific copy number profile on paired normal-tumor BAM files. This step has to be executed before running scarHRD. We recommend using **Sequenza** [@pmid25319062] https://sequenza-utils.readthedocs.io for copy number segmentation, Other tools (e.g. ASCAT [@pmid20837533]) may also be used in this step.  
   
 2. Determine the scar scores with scarHRD R package  
 
@@ -94,9 +101,9 @@ example1<-system.file("extdata", "test1.small.seqz.gz", package = "scarHRD")
 a<-read.table(example1, header=T)
 head(a)
 ```
-or a simplified file, including the total, and allele-specific copy-number:  
+or a simplified file, including the total, and allele-specific copy-number, and the ploidy of the sample (one sample per file):  
 ```{r part4, echo=TRUE, eval=TRUE}
-example2<-system.file("extdata", "test1.small.seqz.gz", package = "scarHRD")
+example2<-system.file("extdata", "test2.txt", package = "scarHRD")
 a<-read.table(example2, header=T)
 head(a)
 ```
@@ -110,8 +117,12 @@ scar_score("/examples/test2.txt",reference = "grch38", seqz=FALSE)
 If your file does not contain 'chr' in chromosome names, use `chr.in.names=FALSE`.
 
 ## Optional parameters  
-`reference` -- the reference genome used, `grch38` or `grch37` or `mouse`
-`chr.in.names` -- default: TRUE, set to FALSE if input file does not contain 'chr' in chromosome names
+`reference` -- the reference genome used, `grch38` or `grch37` or `mouse` (default: `grch38`)  
+`seqz` -- `TRUE` if the input file is a small.seqz.gz file, otherwise `FALSE` (default: `FALSE`)  
+`ploidy` -- previously estimated ploidy of the sample  
+`outputdir` -- the path to the output directory (default: working directory)  
+`chr.in.names` -- default: TRUE, set to FALSE if input file does not contain 'chr' in chromosome names  
+`sizelimitLOH` -- minimum size of the LOH regions counted in HRD-LOH (default: 15e6)
 
 <br>
 <br>

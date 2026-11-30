@@ -3,6 +3,8 @@
 #' Preprocesses seqz files
 #' @param seg A segmentation file
 #' @param ploidy0 ploidy, optional
+#' @param chr.in.names set to FALSE if chromosome names do not contain 'chr'
+#' @param outputdir output directory of the _info_seg.txt file
 #' @param assembly genome assembly used by sequenza segmentation, "hg19" or "hg38"
 #' @return Output is
 preprocess.seqz<-function(seg, ploidy0=NULL, chr.in.names=TRUE, outputdir=NULL, assembly="hg19"){

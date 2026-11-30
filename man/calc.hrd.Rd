@@ -11,7 +11,9 @@ calc.hrd(seg, nA = 7, return.loc = FALSE, sizelimit1)
 
 \item{nA}{column number of copy number of A allele}
 
-\item{sizelimit}{lower limit of the size of LOHs}
+\item{return.loc}{if TRUE, the LOH segments are returned instead of their number}
+
+\item{sizelimit1}{lower limit of the size of LOHs}
 }
 \value{
 number of LOH

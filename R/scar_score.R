@@ -2,11 +2,14 @@
 #'
 #' Determining genomic scar score (telomeric allelic imbalance, loss-off heterozigosity, large-scle transitions), signs of homologous recombination deficiency
 #' @param seg Imput file: either a binned sequenza out file (or any other segmentation file with the following columns: chromosome, position, base.ref, depth.normal, depth.tumor, depth.ratio, Af, Bf, zygosity.normal, GC.percent, good.reads, AB.normal, AB.tumor, tumor.strand) or an allele-specific segmentation file with the following columns: 1st column: sample name, 2nd column: chromosome, 3rd column: segmentation start, 4th column: segmentation end, 5th column: total copynumber, 6th column: copy number of A allele, 7th column: copy number of B allele
-#' @param reference: reference genome: either grch38 or grch37. Default is grch38.
+#' @param reference reference genome: either grch38 or grch37 or mouse. Default is grch38.
 #' @param seqz Optional parameter, set to TRUE, if input file is a binned sequenza file.
 #' @param ploidy Optional parameter, may be used if the ploidy of the sample is known.
 #' @param chr.in.names Optional parameter, default: TRUE, set to FALSE if input file does not contain 'chr' in chromosome names.
-#' @return Output is, with the following columns: HRD	Telomeric AI	Mean size	Interstitial AI	Mean Size	Whole chr AI	Telomeric LOH	Mean size	Interstitial LOH	Mean Size	Whole chr LOH	Ploidy	Aberrant cell fraction	LST	HRDscore	adjustedHRDscore
+#' @param m not used
+#' @param sizelimitLOH Optional parameter, minimum size of the LOH regions counted in HRD-LOH, default: 15e6 (15 Mb).
+#' @param outputdir Optional parameter, output directory, default: working directory.
+#' @return Output is a one-row matrix with the following columns: HRD, Telomeric AI, LST, HRD-sum. It is also written to outputdir as <sample>_HRDresults.txt
 #' @export
 #' @import sequenza
 #' @import data.table

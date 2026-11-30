@@ -14,6 +14,8 @@ calc.ai_new(seg, chrominfo, min.size = 1e+06, cont = 0,
 
 \item{min.size}{min.size}
 
+\item{cont}{segments with a lower value in the 10th column of seg are removed}
+
 \item{ploidyByChromosome}{option to determine ploidy per chromosome}
 
 \item{shrink}{shrink}

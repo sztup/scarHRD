@@ -3,6 +3,7 @@
 #' @param seg segmentation data
 #' @param chrominfo reference genome version
 #' @param min.size min.size
+#' @param cont segments with a lower value in the 10th column of seg are removed
 #' @param ploidyByChromosome option to determine ploidy per chromosome
 #' @param shrink shrink
 #' @return number of Allelic Imbalances
