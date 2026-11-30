@@ -39,7 +39,7 @@ scar_score<-function(seg,reference = "grch38", chr.in.names=TRUE, m,seqz=FALSE, 
 
   if (seqz==TRUE){
     cat('Preprocessing started...\n')
-    seg<-preprocess.seqz(seg, ploidy0=ploidy, chr.in.names=chr.in.names)
+    seg<-preprocess.seqz(seg, ploidy0=ploidy, chr.in.names=chr.in.names, outputdir=outputdir, assembly=if(reference == "grch38") "hg38" else "hg19")
     cat('Preprocessing finished \n')
   } else {
     seg<-read.table(seg,header=T, check.names = F, stringsAsFactors = F, sep="\t")

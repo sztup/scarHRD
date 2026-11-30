@@ -4,12 +4,14 @@
 \alias{preprocess.seqz}
 \title{Preprocessing seqz files}
 \usage{
-preprocess.seqz(seg, ploidy0 = NULL, outputdir = NULL)
+preprocess.seqz(seg, ploidy0 = NULL, outputdir = NULL, assembly = "hg19")
 }
 \arguments{
 \item{seg}{A segmentation file}
 
 \item{ploidy0}{ploidy, optional}
+
+\item{assembly}{genome assembly used by sequenza segmentation, "hg19" or "hg38"}
 }
 \value{
 Output is

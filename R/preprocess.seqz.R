@@ -3,8 +3,9 @@
 #' Preprocesses seqz files
 #' @param seg A segmentation file
 #' @param ploidy0 ploidy, optional
+#' @param assembly genome assembly used by sequenza segmentation, "hg19" or "hg38"
 #' @return Output is
-preprocess.seqz<-function(seg, ploidy0=NULL, chr.in.names=TRUE, outputdir=NULL){
+preprocess.seqz<-function(seg, ploidy0=NULL, chr.in.names=TRUE, outputdir=NULL, assembly="hg19"){
   if (is.null(ploidy0)){
     ploidy01 = seq(1, 5.5, 0.1)
   } else {
@@ -16,10 +17,13 @@ preprocess.seqz<-function(seg, ploidy0=NULL, chr.in.names=TRUE, outputdir=NULL){
   }
   
   run_name<-gsub(".*/","",gsub("_small.seqz","",gsub("gz","",seg)))
+  op <- options(readr.edition = 1L) # sequenza 3.0.0 needs readr 1.x parsing (#31)
+  on.exit(options(op), add = TRUE)
+  if(assembly == "hg38" && !exists("hg38", envir = asNamespace("copynumber"), inherits = FALSE)) stop("reference = 'grch38' needs install_github('aroneklund/copynumber')")
   if(chr.in.names){
-  extract<-sequenza.extract(seg, chromosome.list=paste('chr',c(1:24),sep=''),gamma = 60, kmin = 50)
+  extract<-sequenza.extract(seg, chromosome.list=paste('chr',c(1:24),sep=''),gamma = 60, kmin = 50, assembly = assembly)
    } else {
-  extract<-sequenza.extract(seg, chromosome.list=c(1:24),gamma = 60, kmin = 50)
+  extract<-sequenza.extract(seg, chromosome.list=c(1:24),gamma = 60, kmin = 50, assembly = assembly)
    }
   extract.fit<-sequenza::sequenza.fit(extract, N.ratio.filter = 10, N.BAF.filter = 1, segment.filter = 3e6, mufreq.treshold = 0.10, ratio.priority = FALSE,ploidy=ploidy01, mc.cores = 1)
   #  sequenza.results(extract, extract.fit, out.dir = getwd(),sample.id =run_name)
@@ -29,7 +33,7 @@ preprocess.seqz<-function(seg, ploidy0=NULL, chr.in.names=TRUE, outputdir=NULL){
   cint <- get.ci(extract.fit)
   cellularity <- cint$max.cellularity
   ploidy <- cint$max.ploidy
-  avg.depth.ratio <- mean(extract$gc$adj[, 2])
+  avg.depth.ratio <- extract$avg.depth.ratio
   info_seg<-c(cellularity,ploidy,avg.depth.ratio)
   names(info_seg)<-c("cellularity","ploidy","avg.depth.ratio")
   write.table(t(info_seg),paste0(outputdir,"/",run_name,"_info_seg.txt"),sep="\t",row.names=F)
