@@ -41,11 +41,12 @@ Minimum requirements
 -   Software: R
 -   Operating system: Linux, OS X, Windows
 -   R version: 3.5.0
--   **latest version of Sequenza R package** must be installed from **Bitbucket** https://bitbucket.org/sequenza_tools/sequenza   
+-   **Sequenza R package (3.0.0)** must be installed. Sequenza is archived on CRAN and its last release does not work with current `iotools`, so install `copynumber` first, then the patched Sequenza from **GitHub** https://github.com/buschlab/sequenza   
 
 ``` r
 library(devtools)
-install_bitbucket('sequenza_tools/sequenza')
+install_github('aroneklund/copynumber')
+install_github('buschlab/sequenza')
 ```  
 
 Installation
