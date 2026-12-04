@@ -5,7 +5,7 @@
 #' @param return.loc if TRUE, the LOH segments are returned instead of their number
 #' @param sizelimit1 lower limit of the size of LOHs
 #' @return number of LOH
-calc.hrd<-function(seg, nA=7, return.loc=FALSE,sizelimit1){
+calc.hrd<-function(seg, nA=6, return.loc=FALSE,sizelimit1){
   nB <- nA+1
   output <- rep(0, length(unique(seg[,1])))
   names(output) <- unique(seg[,1])
@@ -41,4 +41,3 @@ calc.hrd<-function(seg, nA=7, return.loc=FALSE,sizelimit1){
     return(output)
   }
 }
-
